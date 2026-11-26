@@ -50,8 +50,10 @@ def header(base):
 <a class="nav-cta" href="{base}index.html#apps">Explorar apps {icon("diagonal",16)}</a></nav></div></header>'''
 
 def footer(base):
+    contact=CONFIG.get("publicContactEmail")
+    support=f'<a href="mailto:{E(contact,quote=True)}">Contacto y soporte</a>' if contact else ""
     return f'''<footer class="site-footer container"><div class="footer-main"><div class="footer-brand-group">{brand(base)}<span class="footer-tagline">Un poco de orden.<br>Un poco de juego.</span></div>
-<nav class="footer-links" aria-label="Navegación al pie"><a href="{base}index.html#apps">Nuestras apps</a><a href="{base}index.html#estudio">Sobre KeliLab</a><a href="{base}privacidad/index.html">Privacidad</a></nav></div>
+<nav class="footer-links" aria-label="Navegación al pie"><a href="{base}index.html#apps">Nuestras apps</a><a href="{base}index.html#estudio">Sobre KeliLab</a><a href="{base}privacidad/index.html">Privacidad</a>{support}</nav></div>
 <div class="footer-bottom"><span>© 2026 KeliLab. Todos los derechos reservados.</span><span>Hecho con ideas propias y mucho cuidado.</span></div></footer>'''
 
 def page(path, title, description, body, noindex=False):
@@ -80,6 +82,9 @@ def download(app):
     return f'<span class="play-pending" aria-label="{E(app["name"])}: enlace de Google Play pendiente">{play_icon()}<span>Google Play<small>Enlace próximamente</small></span></span>'
 
 def visual(app, base, detail=False):
+    if app["id"] == "kidsamelshine":
+        cls = "detail-visual kidsamelshine-visual" if detail else "app-visual kidsamelshine-visual"
+        return f'<div class="{cls}"><img src="{base}{app["icon"]}" alt="Kidsamelshine: puertas rosas y doradas con esmalte, joyas y cepillo" width="1254" height="1254" loading="lazy"></div>'
     if app["id"] == "wereout":
         cls = "detail-visual wereout-visual" if detail else "app-visual wereout-visual"
         return f'''<div class="{cls}"><div class="visual-copy"><div class="mini-wordmark"><img src="{base}assets/wereout/icon.png" alt="" width="23" height="23">WE'RE OUT!</div><h3>Todo en casa.<br>En su sitio.</h3><span class="mini-tag">Tu hogar, organizado</span></div><div class="visual-phone"><img src="{base}assets/wereout/inventario.png" width="402" height="844" alt="Pantalla real de inventario de We're Out!" loading="lazy"></div></div>'''
@@ -105,12 +110,13 @@ def home():
 <p class="eyebrow"><span class="dot"></span>EL PEQUEÑO UNIVERSO DE KELILAB</p><h1 id="home-heading">Pequeñas apps.<br><em>Grandes días.</em></h1>
 <p>Herramientas para poner orden.<br>Juegos para hacer una pausa.<br>Ideas que encuentran su sitio en tu móvil.</p>
 <div class="hero-actions"><a class="button button-primary" href="#apps">Descubre nuestras apps {icon("arrow",19)}</a><a class="text-link" href="#estudio">Así es KeliLab {icon("diagonal",15)}</a></div>
-<div class="hero-note"><span></span>Dos proyectos. Muchas ideas por venir.</div></div>
-<div class="hero-art" aria-label="We're Out! y GeoBlock, las dos apps de KeliLab">
+<div class="hero-note"><span></span>{len(APPS)} proyectos. Muchas ideas por venir.</div></div>
+<div class="hero-art" aria-label="Apps y juegos de KeliLab">
 <a class="hero-wereout" href="apps/wereout/index.html" aria-label="Descubrir We're Out!"><div class="hero-wereout-label">Tu casa al día.</div><div class="hero-phone"><img src="assets/wereout/inventario.png" alt="Inventario de We're Out!" width="402" height="844" fetchpriority="high"></div></a>
 <a class="hero-geoblock" href="apps/geoblock/index.html" aria-label="Descubrir GeoBlock"><img src="assets/geoblock/geoblock.png" alt="GeoBlock" width="662" height="643" fetchpriority="high"></a>
+<a class="hero-kidsamelshine" href="apps/kidsamelshine/index.html"><img src="assets/kidsamelshine/icon.png" width="1254" height="1254" alt="Descubrir Kidsamelshine"><span>Nuevo · Kidsamelshine</span></a>
 <span class="art-tag art-tag-top">{icon("game",16)} Un rato para ti</span><span class="art-tag art-tag-bottom">{icon("phone",15)} Un poco más fácil. Un poco más divertido.</span>{icon("spark",46,"spark")}</div></section>
-<section class="collection" id="apps" aria-labelledby="apps-heading"><div class="section-heading"><div><p class="section-label">HECHAS EN KELILAB</p><h2 id="apps-heading">Encuentra tu próxima app.</h2></div><span class="project-count" data-result-count aria-live="polite">2 proyectos</span></div>
+<section class="collection" id="apps" aria-labelledby="apps-heading"><div class="section-heading"><div><p class="section-label">HECHAS EN KELILAB</p><h2 id="apps-heading">Encuentra tu próxima app.</h2></div><span class="project-count" data-result-count aria-live="polite">{len(APPS)} proyectos</span></div>
 <div class="catalog-tools"><div class="filters" role="group" aria-label="Filtrar proyectos"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">{icon("grid",14)} Todas</button><button class="filter" type="button" data-filter="apps" aria-pressed="false">{icon("phone",14)} Aplicaciones</button><button class="filter" type="button" data-filter="juegos" aria-pressed="false">{icon("game",16)} Juegos</button></div>
 <label class="search-box"><span class="sr-only">Buscar apps y juegos</span>{icon("search",18)}<input type="search" placeholder="Encuentra algo para ti…" data-app-search autocomplete="off" maxlength="120"></label></div>
 <div class="app-grid">{cards}<div class="empty-result" data-empty-result hidden><h3>Aún no tenemos esa app.</h3><p>Prueba con otro nombre o vuelve a ver todos los proyectos.</p><button type="button" class="button button-light" data-reset-search>Ver todas las apps {icon("arrow",17)}</button></div></div></section>
@@ -134,6 +140,8 @@ def app_detail(app):
         figures=''.join(f'<figure class="screenshot-item"><button type="button" data-enlarge aria-label="Ampliar captura: {E(label)}"><img src="{base}assets/wereout/{name}.png" alt="{E(label)} de We&#x27;re Out!" loading="lazy" width="402" height="844"></button><figcaption>{E(label)}</figcaption></figure>' for name,label in screenshots)
         gallery=f'''<section aria-labelledby="screenshots-heading"><div class="screenshots-heading"><h2 id="screenshots-heading">Así se ve por dentro.</h2><p>Capturas reales de desarrollo.<br>El diseño puede cambiar antes del lanzamiento.</p></div><div class="screenshot-grid">{figures}</div></section>
 <dialog class="image-dialog" data-image-dialog aria-label="Captura ampliada"><div class="dialog-top"><span data-dialog-caption></span><button type="button" class="dialog-close" data-close-dialog aria-label="Cerrar captura">{icon("close",18)}</button></div><img src="{base}assets/wereout/inventario.png" alt="Captura ampliada de We're Out!"></dialog>'''
+    elif app["id"]=="kidsamelshine":
+        gallery='<section class="game-note kids-note"><h2>Tres talleres.<br>Tu imaginación.</h2><div><p>Combina colores y adornos en uñas, crea pulseras, collares y anillos, y juega con el pelo y la ropa de tu muñeca.</p><p>Descarga prevista sin coste, con contenido premium de pago único y anuncios opcionales para obtener recompensas. Las compras son para adultos. La aplicación está en preparación para Google Play.</p><p><a class="text-link" href="../../privacidad/kidsamelshine/index.html">Información de privacidad para familias</a></p></div></section>'
     else:
         gallery='<section class="game-note"><h2>Un juego con<br>personalidad propia.</h2><p>GeoBlock forma parte de la colección de juegos de KeliLab. En esta página reuniremos sus novedades, capturas y acceso a la ficha oficial de Google Play.</p></section>'
     body=f'''<main id="contenido" class="container">{breadcrumb(base,app["name"])}<section class="detail-hero"><div class="detail-copy"><div class="detail-identity"><img class="app-icon{css_icon}" src="{base}{app["icon"]}" alt="" width="66" height="66"><span class="eyebrow">{E(app["category"])}</span></div><h1>{E(app["name"])}</h1><h2>{E(app["short"])}</h2><p>{E(app["description"])}</p><div class="detail-actions">{download(app)}<a class="text-link" href="{base}privacidad/{app["id"]}/index.html">Privacidad {icon("arrow",16)}</a></div><p class="detail-note">El acceso directo a la descarga aparecerá aquí cuando esté disponible el enlace oficial.</p></div>{visual(app,base,True)}</section>{features}{gallery}<div class="detail-bottom">{privacy_strip(base)}</div></main>'''
@@ -143,14 +151,20 @@ def privacy_hub():
     base="../"
     rows=""
     for app in APPS:
-        rows+=f'''<article class="privacy-card"><img src="{base}{app["icon"]}" alt="" width="52" height="52"><span class="draft-pill">En preparación</span><h2>{E(app["name"])}</h2><p>Información sobre datos, permisos y servicios de esta aplicación.</p><a class="text-link" href="{app["id"]}/index.html">Ver documento {icon("arrow",17)}</a></article>'''
+        badge='<span class="policy-pill">Política publicada</span>' if app.get("privacyStatus")=="published" else '<span class="draft-pill">En preparación</span>'
+        rows+=f'''<article class="privacy-card"><img src="{base}{app["icon"]}" alt="" width="52" height="52">{badge}<h2>{E(app["name"])}</h2><p>Información sobre datos, permisos y servicios de esta aplicación.</p><a class="text-link" href="{app["id"]}/index.html">Ver documento {icon("arrow",17)}</a></article>'''
     rows+=f'<article class="privacy-card"><img src="{base}assets/favicon.svg" alt="" width="52" height="52"><span class="draft-pill">En preparación</span><h2>Este sitio web</h2><p>Información sobre la navegación en kelilab.es y sus enlaces externos.</p><a class="text-link" href="web/index.html">Ver documento {icon("arrow",17)}</a></article>'
-    body=f'''<main id="contenido" class="container">{breadcrumb(base,"Centro de privacidad")}<section class="page-intro"><p class="eyebrow"><span class="dot"></span>LA INFORMACIÓN, A MANO</p><h1>Un espacio para<br>tu privacidad.</h1><p>Cada aplicación tiene su propio documento. Aquí reunimos la información sobre sus datos, permisos y servicios.</p></section><div class="review-notice"><strong>Documentos en preparación</strong><p>Los documentos están en preparación. Estas páginas todavía no constituyen políticas de privacidad definitivas para Google Play o AdMob.</p></div><div class="privacy-grid">{rows}</div></main>'''
-    page("privacidad/index.html","Centro de privacidad — KeliLab","Documentos de privacidad de We're Out!, GeoBlock y kelilab.es.",body,True)
+    body=f'''<main id="contenido" class="container">{breadcrumb(base,"Centro de privacidad")}<section class="page-intro"><p class="eyebrow"><span class="dot"></span>LA INFORMACIÓN, A MANO</p><h1>Un espacio para<br>tu privacidad.</h1><p>Cada aplicación tiene su propio documento. Consulta su estado y la información sobre sus datos, permisos y servicios.</p></section><div class="privacy-grid">{rows}</div></main>'''
+    page("privacidad/index.html","Centro de privacidad — KeliLab","Privacidad de Kidsamelshine, We're Out!, GeoBlock y kelilab.es.",body)
 
 def privacy_page(key, slug):
     base="../../"
     policy=POLICIES[key]
+    if key=="kidsamelshine":
+        content=(ROOT/"content/kidsamelshine-privacy.html").read_text(encoding="utf-8")
+        body=f'<main id="contenido" class="container">{breadcrumb(base,policy["title"],True)}{content}</main>'
+        page(f"privacidad/{slug}/index.html",policy["title"]+" — KeliLab","Datos, fotos locales, publicidad, compras y derechos de las familias en Kidsamelshine.",body)
+        return
     body=f'''<main id="contenido" class="container">{breadcrumb(base,policy["title"],True)}<section class="page-intro"><span class="draft-pill">En preparación</span><h1>{E(policy["title"])}</h1><p>La información de privacidad de {E(policy["name"])} se publicará en esta página cuando esté completada.</p></section><div class="review-notice"><strong>Esta política todavía no está publicada.</strong><p>Estamos preparando la información sobre el responsable, el contacto y el tratamiento de datos. Esta página no debe presentarse como política definitiva en Google Play ni AdMob.</p></div><a class="button button-primary" href="{base}privacidad/index.html">Volver al centro de privacidad {icon("arrow",17)}</a></main>'''
     page(f"privacidad/{slug}/index.html",policy["title"]+" — KeliLab","Política de privacidad en preparación.",body,True)
 
@@ -173,21 +187,21 @@ def build():
     for app in APPS:
         app_detail(app)
     privacy_hub()
-    for key,slug in [("wereout","wereout"),("geoblock","geoblock"),("site","web")]:
+    for key,slug in [("wereout","wereout"),("geoblock","geoblock"),("kidsamelshine","kidsamelshine"),("site","web")]:
         privacy_page(key,slug)
     error=f'<main id="contenido" class="container"><div class="error-page"><span class="error-code">404</span><h1>Esta pieza no encaja aquí.</h1><p>La página que buscas no está disponible. Nuestras apps siguen en su sitio.</p><a class="button button-primary" href="{DOMAIN}/">Volver a KeliLab {icon("arrow",18)}</a></div></main>'
     page("404.html","Página no encontrada — KeliLab","Vuelve al catálogo de KeliLab.",error,True)
     (OUT/".nojekyll").write_text("",encoding="utf-8")
     (OUT/"CNAME").write_text(CONFIG["domain"]+"\n",encoding="utf-8")
     (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+DOMAIN+"/sitemap.xml\n",encoding="utf-8")
-    pages=["","apps/wereout/","apps/geoblock/"]
+    pages=[""]+[f'apps/{app["id"]}/' for app in APPS]+["privacidad/","privacidad/kidsamelshine/"]
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+DOMAIN+"/"+p+"</loc></url>" for p in pages)+"</urlset>\n"
     (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
     if CONFIG.get("adMobPublisherLine"):
         (OUT/"app-ads.txt").write_text(CONFIG["adMobPublisherLine"].strip()+"\n",encoding="utf-8")
     elif (OUT/"app-ads.txt").exists():
         (OUT/"app-ads.txt").unlink()
-    print(json.dumps({"pages":len(list(OUT.rglob("*.html"))),"output":str(OUT),"privacyStatus":"draft","playLinks":sum(bool(a["playUrl"]) for a in APPS),"appAdsTxt":bool(CONFIG["adMobPublisherLine"])},ensure_ascii=False))
+    print(json.dumps({"pages":len(list(OUT.rglob("*.html"))),"output":str(OUT),"privacyStatus":{a["id"]:a.get("privacyStatus","draft") for a in APPS},"playLinks":sum(bool(a["playUrl"]) for a in APPS),"appAdsTxt":bool(CONFIG["adMobPublisherLine"])},ensure_ascii=False))
 
 if __name__=="__main__":
     build()

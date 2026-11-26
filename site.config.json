@@ -1,11 +1,11 @@
 {
   "name": "KeliLab",
   "domain": "kelilab.es",
-  "description": "Apps para poner orden. Juegos para hacer una pausa. Descubre We're Out! y GeoBlock, de KeliLab.",
+  "description": "Apps para organizarte y juegos para crear. Descubre We're Out!, GeoBlock y Kidsamelshine, de KeliLab.",
   "language": "es",
-  "publicContactEmail": null,
-  "legalOwner": null,
-  "updated": "2026-11-17",
+  "publicContactEmail": "info@kelilab.es",
+  "legalOwner": "Kenia Fernández Torres (KeliLab), profesional autónoma, España",
+  "updated": "2026-11-26",
   "adMobPublisherLine": null,
   "apps": [
     {
@@ -19,9 +19,18 @@
       "icon": "assets/wereout/icon.png",
       "privacyStatus": "draft",
       "features": [
-        {"title": "Todo lo que tienes", "text": "Consulta el inventario de tu nevera, congelador y despensa."},
-        {"title": "Lo que toca comprar", "text": "Reúne lo que falta en tu lista de la compra."},
-        {"title": "Las fechas, a la vista", "text": "Mantén localizadas las fechas de caducidad de tus productos."}
+        {
+          "title": "Todo lo que tienes",
+          "text": "Consulta el inventario de tu nevera, congelador y despensa."
+        },
+        {
+          "title": "Lo que toca comprar",
+          "text": "Reúne lo que falta en tu lista de la compra."
+        },
+        {
+          "title": "Las fechas, a la vista",
+          "text": "Mantén localizadas las fechas de caducidad de tus productos."
+        }
       ]
     },
     {
@@ -35,6 +44,31 @@
       "icon": "assets/geoblock/geoblock.png",
       "privacyStatus": "draft",
       "features": []
+    },
+    {
+      "id": "kidsamelshine",
+      "name": "Kidsamelshine",
+      "type": "juegos",
+      "category": "Uñas, joyas y peluquería",
+      "short": "Un mundo para crear a tu manera.",
+      "description": "Tres talleres creativos en un solo juego: diseña uñas, combina joyas y juega a la peluquería y la moda. Colores, adornos y creaciones para guardar.",
+      "playUrl": null,
+      "icon": "assets/kidsamelshine/icon.png",
+      "privacyStatus": "published",
+      "features": [
+        {
+          "text": "Manicura natural y acrílica: prepara, lima, pinta y decora tus diseños.",
+          "title": "Taller de uñas"
+        },
+        {
+          "text": "Combina piezas y colores en pulseras, collares y anillos.",
+          "title": "Taller de joyas"
+        },
+        {
+          "text": "Lava, tiñe, corta y da forma al pelo; elige pendientes y ropa para la foto final.",
+          "title": "Taller de peluquería"
+        }
+      ]
     }
   ]
 }
