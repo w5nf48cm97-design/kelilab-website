@@ -218,3 +218,13 @@ button:disabled{cursor:default}
 @media(max-width:360px){.hero h1{font-size:41px}.app-visual{height:250px}.visual-phone{width:131px;right:19px}.visual-copy{left:22px}.visual-copy h3{font-size:28px}.app-card-body{padding:20px}.card-detail{font-size:11px}.play-pending{font-size:10px;padding:10px}.hero-art{height:280px}.hero-wereout{height:241px}.hero-geoblock{height:198px}.hero-phone{width:109px}.detail-visual .visual-phone{right:21px;width:155px}.detail-visual .visual-copy h3{font-size:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{.site-header,.site-footer,.legal-toc,.breadcrumb,.image-dialog{display:none}.container{width:100%}.legal-layout{display:block}.legal-content{max-width:100%}body{background:white;color:black}a{color:inherit}}
+/* Kidsamelshine retains the studio shell and its own in-game identity. */
+.kidsamelshine-visual{background:radial-gradient(ellipse at center,#fbdde9,#e5c5f4);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.kidsamelshine-visual>img{height:92%;width:auto;max-width:92%;object-fit:contain;border-radius:19%;box-shadow:0 12px 32px #5a256a25}
+.hero-kidsamelshine{position:absolute;right:20%;bottom:10px;z-index:3;display:flex;align-items:center;gap:9px;background:#fff9fe;border:3px solid white;box-shadow:0 8px 24px #38203c26;border-radius:18px;padding:8px 13px 8px 8px;transform:rotate(-3deg)}
+.hero-kidsamelshine img{width:62px;height:62px;border-radius:14px}.hero-kidsamelshine span{font-size:11px;font-weight:700;color:#703a81}
+.hero-art .art-tag-bottom{bottom:-22px}.kids-note{background:#f1e6f3}.kids-note p+p{margin-top:14px}
+.policy-pill{display:inline-flex;padding:5px 11px;border:1px solid #c6dac5;border-radius:100px;background:#edf5e8;color:#365b39;font-size:11px;margin-bottom:15px}
+.family-summary{border:1px solid #d2dec9;background:#eef3e9;border-radius:20px;padding:24px 30px;margin-bottom:30px}.family-summary h2{font-size:22px;margin:0 0 13px}.family-summary li{margin-bottom:10px;line-height:1.8;font-size:14px}.family-summary a{color:#305d39;text-decoration:underline}.legal-content h3{font-size:17px;margin-top:22px}.legal-content{overflow-wrap:anywhere}.contact-line a{color:inherit}
+@media(max-width:600px){.hero-kidsamelshine{right:10%;bottom:0}.hero-kidsamelshine img{width:49px;height:49px}.hero-kidsamelshine span{font-size:10px}.family-summary{padding:20px}.family-summary ul{padding-left:20px}.detail-visual.kidsamelshine-visual{height:350px}.privacy-grid{grid-template-columns:1fr}}
+.footer-links{flex-wrap:wrap}.contact-line{font-size:12px;color:var(--muted)}
