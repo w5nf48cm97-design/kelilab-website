@@ -1,18 +1,25 @@
 {
   "wereout": {
     "title": "Política de privacidad de We're Out!",
-    "name": "We're Out!"
+    "name": "We're Out!",
+    "summary": "Privacidad de la aplicación para organizar tu hogar."
   },
   "geoblock": {
     "title": "Política de privacidad de GeoBlock",
-    "name": "GeoBlock"
+    "name": "GeoBlock",
+    "summary": "Información sobre los datos, permisos y servicios del juego."
   },
   "site": {
-    "title": "Privacidad de este sitio web",
-    "name": "kelilab.es"
+    "title": "Política de privacidad de kelilab.es",
+    "name": "kelilab.es",
+    "status": "published",
+    "content": "web-privacy.html",
+    "summary": "Cómo tratamos los datos de navegación y las consultas por correo."
   },
   "kidsamelshine": {
     "title": "Política de privacidad de Kidsamelshine",
-    "name": "Kidsamelshine"
+    "name": "Kidsamelshine",
+    "summary": "Información para familias sobre datos, anuncios y compras."
   }
 }
+

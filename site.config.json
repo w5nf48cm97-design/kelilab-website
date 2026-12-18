@@ -1,11 +1,11 @@
 {
   "name": "KeliLab",
   "domain": "kelilab.es",
-  "description": "Apps para organizarte y juegos para crear. Descubre We're Out!, GeoBlock y Kidsamelshine, de KeliLab.",
+  "description": "KeliLab es un estudio de aplicaciones y juegos: We're Out! para organizar tu hogar, GeoBlock para jugar y Kidsamelshine para crear.",
   "language": "es",
   "publicContactEmail": "info@kelilab.es",
   "legalOwner": "Kenia Fernández Torres (KeliLab), profesional autónoma, España",
-  "updated": "2026-11-26",
+  "updated": "2026-12-18",
   "adMobPublisherLine": "google.com, pub-5140012176480264, DIRECT, f08c47fec0942fa0",
   "apps": [
     {
@@ -72,3 +72,4 @@
     }
   ]
 }
+

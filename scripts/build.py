@@ -56,10 +56,14 @@ def footer(base):
 <nav class="footer-links" aria-label="Navegación al pie"><a href="{base}index.html#apps">Nuestras apps</a><a href="{base}index.html#estudio">Sobre KeliLab</a><a href="{base}privacidad/index.html">Privacidad</a>{support}</nav></div>
 <div class="footer-bottom"><span>© 2026 KeliLab. Todos los derechos reservados.</span><span>Hecho con ideas propias y mucho cuidado.</span></div></footer>'''
 
-def page(path, title, description, body, noindex=False):
+def page(path, title, description, body, noindex=False, structured_data=None):
     base = "/" if path == "404.html" else base_for(path)
     canonical = DOMAIN + "/" + ("" if path == "index.html" else path.removesuffix("index.html"))
     robots = "noindex, nofollow" if noindex else "index, follow"
+    structured = ""
+    if structured_data:
+        data = json.dumps(structured_data, ensure_ascii=False).replace("<", "\\u003c")
+        structured = '<script type="application/ld+json">' + data + '</script>'
     result = f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><title>{E(title)}</title><meta name="description" content="{E(description,quote=True)}">
@@ -68,7 +72,7 @@ def page(path, title, description, body, noindex=False):
 <meta property="og:title" content="{E(title,quote=True)}"><meta property="og:description" content="{E(description,quote=True)}"><meta property="og:url" content="{E(canonical)}">
 <meta name="theme-color" content="#f8f7f2"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{base}assets/site.css">
-<script defer src="{base}assets/site.js"></script></head><body>{header(base)}{body}{footer(base)}</body></html>'''
+<script defer src="{base}assets/site.js"></script>{structured}</head><body>{header(base)}{body}{footer(base)}</body></html>'''
     destination = OUT / path
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding="utf-8")
@@ -107,7 +111,7 @@ def privacy_strip(base):
 def home():
     cards = "".join(card(app) for app in APPS)
     body=f'''<main id="contenido" class="container"><section class="hero" aria-labelledby="home-heading"><div class="hero-copy">
-<p class="eyebrow"><span class="dot"></span>EL PEQUEÑO UNIVERSO DE KELILAB</p><h1 id="home-heading">Pequeñas apps.<br><em>Grandes días.</em></h1>
+<p class="eyebrow"><span class="dot"></span>ESTUDIO DE APLICACIONES Y JUEGOS</p><h1 id="home-heading">Pequeñas apps.<br><em>Grandes días.</em></h1>
 <p>Herramientas para poner orden.<br>Juegos para hacer una pausa.<br>Ideas que encuentran su sitio en tu móvil.</p>
 <div class="hero-actions"><a class="button button-primary" href="#apps">Descubre nuestras apps {icon("arrow",19)}</a><a class="text-link" href="#estudio">Así es KeliLab {icon("diagonal",15)}</a></div>
 <div class="hero-note"><span></span>{len(APPS)} proyectos. Muchas ideas por venir.</div></div>
@@ -120,9 +124,20 @@ def home():
 <div class="catalog-tools"><div class="filters" role="group" aria-label="Filtrar proyectos"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">{icon("grid",14)} Todas</button><button class="filter" type="button" data-filter="apps" aria-pressed="false">{icon("phone",14)} Aplicaciones</button><button class="filter" type="button" data-filter="juegos" aria-pressed="false">{icon("game",16)} Juegos</button></div>
 <label class="search-box"><span class="sr-only">Buscar apps y juegos</span>{icon("search",18)}<input type="search" placeholder="Encuentra algo para ti…" data-app-search autocomplete="off" maxlength="120"></label></div>
 <div class="app-grid">{cards}<div class="empty-result" data-empty-result hidden><h3>Aún no tenemos esa app.</h3><p>Prueba con otro nombre o vuelve a ver todos los proyectos.</p><button type="button" class="button button-light" data-reset-search>Ver todas las apps {icon("arrow",17)}</button></div></div></section>
-<section class="studio-section" id="estudio" aria-labelledby="studio-heading"><div class="studio-story"><span class="section-label">CONOCE EL ESTUDIO</span><h2 id="studio-heading">Un laboratorio.<br>Muchas buenas ideas.</h2><p>KeliLab es el lugar donde reunimos nuestras apps y juegos. Proyectos distintos, una misma idea: que merezca la pena tenerlos en el móvil.</p><img class="studio-symbol" src="assets/favicon.svg" alt="" width="218" height="218" loading="lazy"></div>
+<section class="studio-section" id="estudio" aria-labelledby="studio-heading"><div class="studio-story"><span class="section-label">CONOCE EL ESTUDIO</span><h2 id="studio-heading">Un laboratorio.<br>Muchas buenas ideas.</h2><p>KeliLab es un estudio de aplicaciones y juegos. Creamos herramientas para organizar el día a día y juegos para distintos públicos: We're Out! para tu hogar, GeoBlock para jugar y Kidsamelshine para la creatividad infantil.</p><img class="studio-symbol" src="assets/favicon.svg" alt="" width="218" height="218" loading="lazy"></div>
 <div class="studio-note"><div class="note-top"><span class="section-label">PARA LO COTIDIANO.<br>Y PARA DESCONECTAR.</span>{icon("spark",40)}</div><div><h3>Hay un momento<br>para cada app.</h3><p>Organizar la compra. Encontrar un hueco para jugar. Creamos para esos pequeños momentos de tu día.</p></div></div></section>{privacy_strip("")}</main>'''
-    page("index.html","KeliLab — Pequeñas apps. Grandes días.",CONFIG["description"],body)
+    structured_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "@id": DOMAIN + "/#organization", "name": CONFIG["name"],
+             "url": DOMAIN + "/", "description": CONFIG["description"],
+             "logo": DOMAIN + "/assets/kelilab-logo.svg", "email": CONFIG["publicContactEmail"]},
+            {"@type": "WebSite", "@id": DOMAIN + "/#website", "name": CONFIG["name"],
+             "url": DOMAIN + "/", "inLanguage": CONFIG["language"],
+             "publisher": {"@id": DOMAIN + "/#organization"}}
+        ]
+    }
+    page("index.html","KeliLab — Estudio de aplicaciones y juegos",CONFIG["description"],body,structured_data=structured_data)
 
 def breadcrumb(base, current, middle=None):
     mid = f'<a href="{base}privacidad/index.html">Privacidad</a><span aria-hidden="true">/</span>' if middle else ""
@@ -151,10 +166,16 @@ def privacy_hub():
     base="../"
     rows=""
     for app in APPS:
-        badge='<span class="policy-pill">Política publicada</span>' if app.get("privacyStatus")=="published" else '<span class="draft-pill">En preparación</span>'
-        rows+=f'''<article class="privacy-card"><img src="{base}{app["icon"]}" alt="" width="52" height="52">{badge}<h2>{E(app["name"])}</h2><p>Información sobre datos, permisos y servicios de esta aplicación.</p><a class="text-link" href="{app["id"]}/index.html">Ver documento {icon("arrow",17)}</a></article>'''
-    rows+=f'<article class="privacy-card"><img src="{base}assets/favicon.svg" alt="" width="52" height="52"><span class="draft-pill">En preparación</span><h2>Este sitio web</h2><p>Información sobre la navegación en kelilab.es y sus enlaces externos.</p><a class="text-link" href="web/index.html">Ver documento {icon("arrow",17)}</a></article>'
-    body=f'''<main id="contenido" class="container">{breadcrumb(base,"Centro de privacidad")}<section class="page-intro"><p class="eyebrow"><span class="dot"></span>LA INFORMACIÓN, A MANO</p><h1>Un espacio para<br>tu privacidad.</h1><p>Cada aplicación tiene su propio documento. Consulta su estado y la información sobre sus datos, permisos y servicios.</p></section><div class="privacy-grid">{rows}</div></main>'''
+        published=app.get("privacyStatus")=="published"
+        badge='<span class="policy-pill">Política publicada</span>' if published else '<span class="draft-pill">En preparación</span>'
+        label="Leer política" if published else "Consultar estado"
+        rows+=f'''<article class="privacy-card"><div class="privacy-card-top"><img src="{base}{app["icon"]}" alt="" width="52" height="52">{badge}</div><h2>{E(app["name"])}</h2><p>{E(POLICIES[app["id"]]["summary"])}</p><a class="text-link" href="{app["id"]}/index.html" aria-label="{E(label)} de {E(app["name"])}">{label} {icon("arrow",17)}</a></article>'''
+    web_published=POLICIES["site"].get("status")=="published"
+    web_badge='<span class="policy-pill">Política publicada</span>' if web_published else '<span class="draft-pill">En preparación</span>'
+    web_label="Leer política" if web_published else "Consultar estado"
+    rows+=f'<article class="privacy-card"><div class="privacy-card-top"><img src="{base}assets/favicon.svg" alt="" width="52" height="52">{web_badge}</div><h2>Este sitio web</h2><p>{E(POLICIES["site"]["summary"])}</p><a class="text-link" href="web/index.html" aria-label="{web_label} de kelilab.es">{web_label} {icon("arrow",17)}</a></article>'
+    email=E(CONFIG["publicContactEmail"],quote=True)
+    body=f'''<main id="contenido" class="container">{breadcrumb(base,"Centro de privacidad")}<section class="page-intro"><p class="eyebrow"><span class="dot"></span>LA INFORMACIÓN, A MANO</p><h1>Un espacio para<br>tu privacidad.</h1><p>La información de nuestras aplicaciones y de kelilab.es, reunida en un solo lugar. Cada documento indica su estado y explica el tratamiento de datos que le corresponde.</p></section><div class="privacy-grid">{rows}</div><aside class="privacy-contact"><span class="privacy-symbol">{icon("shield",24)}</span><div><h2>¿Tienes una consulta sobre tus datos?</h2><p>Escríbenos a <a href="mailto:{email}">{email}</a>. Indica la aplicación o el servicio sobre el que necesitas ayuda.</p></div></aside></main>'''
     page("privacidad/index.html","Centro de privacidad — KeliLab","Privacidad de Kidsamelshine, We're Out!, GeoBlock y kelilab.es.",body)
 
 def privacy_page(key, slug):
@@ -164,6 +185,11 @@ def privacy_page(key, slug):
         content=(ROOT/"content/kidsamelshine-privacy.html").read_text(encoding="utf-8")
         body=f'<main id="contenido" class="container">{breadcrumb(base,policy["title"],True)}{content}</main>'
         page(f"privacidad/{slug}/index.html",policy["title"]+" — KeliLab","Datos, fotos locales, publicidad, compras y derechos de las familias en Kidsamelshine.",body)
+        return
+    if policy.get("status")=="published" and policy.get("content"):
+        content=(ROOT/"content"/policy["content"]).read_text(encoding="utf-8")
+        body=f'<main id="contenido" class="container">{breadcrumb(base,policy["title"],True)}{content}</main>'
+        page(f"privacidad/{slug}/index.html",policy["title"]+" — KeliLab",policy["summary"],body)
         return
     body=f'''<main id="contenido" class="container">{breadcrumb(base,policy["title"],True)}<section class="page-intro"><span class="draft-pill">En preparación</span><h1>{E(policy["title"])}</h1><p>La información de privacidad de {E(policy["name"])} se publicará en esta página cuando esté completada.</p></section><div class="review-notice"><strong>Esta política todavía no está publicada.</strong><p>Estamos preparando la información sobre el responsable, el contacto y el tratamiento de datos. Esta página no debe presentarse como política definitiva en Google Play ni AdMob.</p></div><a class="button button-primary" href="{base}privacidad/index.html">Volver al centro de privacidad {icon("arrow",17)}</a></main>'''
     page(f"privacidad/{slug}/index.html",policy["title"]+" — KeliLab","Política de privacidad en preparación.",body,True)
@@ -194,7 +220,10 @@ def build():
     (OUT/".nojekyll").write_text("",encoding="utf-8")
     (OUT/"CNAME").write_text(CONFIG["domain"]+"\n",encoding="utf-8")
     (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: "+DOMAIN+"/sitemap.xml\n",encoding="utf-8")
-    pages=[""]+[f'apps/{app["id"]}/' for app in APPS]+["privacidad/","privacidad/kidsamelshine/"]
+    pages=[""]+[f'apps/{app["id"]}/' for app in APPS]+["privacidad/"]
+    pages += [f'privacidad/{app["id"]}/' for app in APPS if app.get("privacyStatus")=="published"]
+    if POLICIES["site"].get("status")=="published":
+        pages.append("privacidad/web/")
     sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+DOMAIN+"/"+p+"</loc></url>" for p in pages)+"</urlset>\n"
     (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
     if CONFIG.get("adMobPublisherLine"):
@@ -205,3 +234,4 @@ def build():
 
 if __name__=="__main__":
     build()
+
