@@ -26,6 +26,8 @@ ICONS = {
     "shield": '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>',
     "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
     "close": '<path d="m6 6 12 12M6 18 18 6"/>',
+    "chevron-left": '<path d="m15 6-6 6 6 6"/>',
+    "chevron-right": '<path d="m9 6 6 6-6 6"/>',
     "spark": '<path d="m12 1 2.4 7.6L22 6l-4.9 6 4.9 6-7.6-2.6L12 23l-2.4-7.6L2 18l4.9-6L2 6l7.6 2.6L12 1Z"/>',
 }
 
@@ -58,6 +60,7 @@ def footer(base):
 
 def page(path, title, description, body, noindex=False, structured_data=None):
     base = "/" if path == "404.html" else base_for(path)
+    asset_version = "?v=kids-gallery-20261218" if path == "apps/kidsamelshine/index.html" else ""
     canonical = DOMAIN + "/" + ("" if path == "index.html" else path.removesuffix("index.html"))
     robots = "noindex, nofollow" if noindex else "index, follow"
     structured = ""
@@ -71,8 +74,8 @@ def page(path, title, description, body, noindex=False, structured_data=None):
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="KeliLab">
 <meta property="og:title" content="{E(title,quote=True)}"><meta property="og:description" content="{E(description,quote=True)}"><meta property="og:url" content="{E(canonical)}">
 <meta name="theme-color" content="#f8f7f2"><meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{base}assets/site.css">
-<script defer src="{base}assets/site.js"></script>{structured}</head><body>{header(base)}{body}{footer(base)}</body></html>'''
+<link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{base}assets/site.css{asset_version}">
+<script defer src="{base}assets/site.js{asset_version}"></script>{structured}</head><body>{header(base)}{body}{footer(base)}</body></html>'''
     destination = OUT / path
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(result, encoding="utf-8")
@@ -143,11 +146,26 @@ def breadcrumb(base, current, middle=None):
     mid = f'<a href="{base}privacidad/index.html">Privacidad</a><span aria-hidden="true">/</span>' if middle else ""
     return f'<nav class="breadcrumb" aria-label="Ruta"><a href="{base}index.html">Inicio</a><span aria-hidden="true">/</span>{mid}<span aria-current="page">{E(current)}</span></nav>'
 
+def game_gallery(app, base):
+    screenshots = app.get("screenshots", [])
+    if not screenshots:
+        return ""
+    figures = "".join(
+        f'<figure class="game-gallery-item"><a class="game-shot" href="{base}{E(shot["src"],quote=True)}" data-enlarge data-caption="{E(shot["caption"],quote=True)}" aria-label="Ampliar captura: {E(shot["caption"],quote=True)}"><img src="{base}{E(shot["src"],quote=True)}" alt="{E(shot["alt"],quote=True)}" width="{shot["width"]}" height="{shot["height"]}" loading="lazy" decoding="async"></a><figcaption>{E(shot["caption"])}</figcaption></figure>'
+        for shot in screenshots
+    )
+    first = screenshots[0]
+    return f'''<section class="game-gallery" data-gallery aria-labelledby="game-gallery-heading">
+<div class="game-gallery-heading"><div><p class="game-gallery-label">DENTRO DE KIDSAMELSHINE</p><h2 id="game-gallery-heading">El juego de un vistazo</h2><p>Elige tu taller y descubre todo lo que puedes crear.</p></div><div class="gallery-navigation" data-gallery-navigation hidden><button type="button" class="gallery-nav" data-gallery-prev aria-label="Ver capturas anteriores" aria-controls="game-gallery-track">{icon("chevron-left",20)}</button><button type="button" class="gallery-nav" data-gallery-next aria-label="Ver capturas siguientes" aria-controls="game-gallery-track">{icon("chevron-right",20)}</button></div></div>
+<div class="game-gallery-track" id="game-gallery-track" data-gallery-track role="group" aria-label="Capturas de Kidsamelshine">{figures}</div><p class="game-gallery-help">Pulsa una imagen para verla en grande.</p></section>
+<dialog class="image-dialog game-image-dialog" data-image-dialog aria-labelledby="game-dialog-title"><div class="dialog-top"><span id="game-dialog-title" data-dialog-caption>{E(first["caption"])}</span><button type="button" class="dialog-close" data-close-dialog aria-label="Cerrar captura" autofocus>{icon("close",20)}</button></div><div class="game-dialog-image"><img src="{base}{E(first["src"],quote=True)}" alt="{E(first["alt"],quote=True)}" width="{first["width"]}" height="{first["height"]}"></div><div class="game-dialog-navigation"><button type="button" class="gallery-nav" data-dialog-prev aria-label="Captura anterior">{icon("chevron-left",20)}</button><span class="game-dialog-count" data-dialog-count aria-live="polite" aria-atomic="true">1 de {len(screenshots)}</span><button type="button" class="gallery-nav" data-dialog-next aria-label="Captura siguiente">{icon("chevron-right",20)}</button></div></dialog>'''
+
 def app_detail(app):
     base="../../"
     css_icon=" geoblock-icon" if app["id"]=="geoblock" else ""
     features=""
     gallery=""
+    preview=game_gallery(app,base)
     if app["features"]:
         features='<section class="feature-grid" aria-label="Funciones principales">'+''.join(f'<article class="feature"><span class="feature-number">0{i+1}</span><h3>{E(f["title"])}</h3><p>{E(f["text"])}</p></article>' for i,f in enumerate(app["features"]))+'</section>'
     if app["id"]=="wereout":
@@ -159,7 +177,7 @@ def app_detail(app):
         gallery='<section class="game-note kids-note"><h2>Tres talleres.<br>Tu imaginación.</h2><div><p>Combina colores y adornos en uñas, crea pulseras, collares y anillos, y juega con el pelo y la ropa de tu muñeca.</p><p>Descarga prevista sin coste, con contenido premium de pago único y anuncios opcionales para obtener recompensas. Las compras son para adultos. La aplicación está en preparación para Google Play.</p><p><a class="text-link" href="../../privacidad/kidsamelshine/index.html">Información de privacidad para familias</a></p></div></section>'
     else:
         gallery='<section class="game-note"><h2>Un juego con<br>personalidad propia.</h2><p>GeoBlock forma parte de la colección de juegos de KeliLab. En esta página reuniremos sus novedades, capturas y acceso a la ficha oficial de Google Play.</p></section>'
-    body=f'''<main id="contenido" class="container">{breadcrumb(base,app["name"])}<section class="detail-hero"><div class="detail-copy"><div class="detail-identity"><img class="app-icon{css_icon}" src="{base}{app["icon"]}" alt="" width="66" height="66"><span class="eyebrow">{E(app["category"])}</span></div><h1>{E(app["name"])}</h1><h2>{E(app["short"])}</h2><p>{E(app["description"])}</p><div class="detail-actions">{download(app)}<a class="text-link" href="{base}privacidad/{app["id"]}/index.html">Privacidad {icon("arrow",16)}</a></div><p class="detail-note">El acceso directo a la descarga aparecerá aquí cuando esté disponible el enlace oficial.</p></div>{visual(app,base,True)}</section>{features}{gallery}<div class="detail-bottom">{privacy_strip(base)}</div></main>'''
+    body=f'''<main id="contenido" class="container">{breadcrumb(base,app["name"])}<section class="detail-hero"><div class="detail-copy"><div class="detail-identity"><img class="app-icon{css_icon}" src="{base}{app["icon"]}" alt="" width="66" height="66"><span class="eyebrow">{E(app["category"])}</span></div><h1>{E(app["name"])}</h1><h2>{E(app["short"])}</h2><p>{E(app["description"])}</p><div class="detail-actions">{download(app)}<a class="text-link" href="{base}privacidad/{app["id"]}/index.html">Privacidad {icon("arrow",16)}</a></div><p class="detail-note">El acceso directo a la descarga aparecerá aquí cuando esté disponible el enlace oficial.</p></div>{visual(app,base,True)}</section>{preview}{features}{gallery}<div class="detail-bottom">{privacy_strip(base)}</div></main>'''
     page(f'apps/{app["id"]}/index.html',f'{app["name"]} — KeliLab',app["description"],body)
 
 def privacy_hub():

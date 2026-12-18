@@ -55,6 +55,50 @@
       "playUrl": null,
       "icon": "assets/kidsamelshine/icon.png",
       "privacyStatus": "published",
+      "screenshots": [
+        {
+          "src": "assets/kidsamelshine/screenshots/inicio.webp",
+          "caption": "Elige tu taller",
+          "alt": "Inicio de Kidsamelshine con los talleres de uñas, joyas y peluquería",
+          "width": 415,
+          "height": 748
+        },
+        {
+          "src": "assets/kidsamelshine/screenshots/manicura.webp",
+          "caption": "Diseña tus uñas",
+          "alt": "Taller de manicura de Kidsamelshine con una uña rosa decorada y adornos para elegir",
+          "width": 418,
+          "height": 742
+        },
+        {
+          "src": "assets/kidsamelshine/screenshots/pulseras.webp",
+          "caption": "Crea pulseras",
+          "alt": "Taller de joyas de Kidsamelshine con cuentas de colores y colgantes para crear pulseras",
+          "width": 414,
+          "height": 746
+        },
+        {
+          "src": "assets/kidsamelshine/screenshots/anillos.webp",
+          "caption": "Combina anillos",
+          "alt": "Mano con anillos en Kidsamelshine y un catálogo de gemas y formas para combinarlos",
+          "width": 424,
+          "height": 753
+        },
+        {
+          "src": "assets/kidsamelshine/screenshots/peluqueria.webp",
+          "caption": "Juega con el pelo",
+          "alt": "Taller de peluquería de Kidsamelshine con rizador, peinados y accesorios para el pelo",
+          "width": 414,
+          "height": 738
+        },
+        {
+          "src": "assets/kidsamelshine/screenshots/moda.webp",
+          "caption": "Elige tu look",
+          "alt": "Muñeca de Kidsamelshine con un conjunto vaquero y opciones de ropa para elegir su look",
+          "width": 417,
+          "height": 748
+        }
+      ],
       "features": [
         {
           "text": "Manicura natural y acrílica: prepara, lima, pinta y decora tus diseños.",
