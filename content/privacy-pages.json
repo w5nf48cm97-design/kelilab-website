@@ -2,7 +2,9 @@
   "wereout": {
     "title": "Política de privacidad de We're Out!",
     "name": "We're Out!",
-    "summary": "Privacidad de la aplicación para organizar tu hogar."
+    "summary": "Datos del hogar, permisos y servicios externos; publicidad de AdMob y suscripción anual previstas.",
+    "status": "published",
+    "content": "wereout-privacy.html"
   },
   "geoblock": {
     "title": "Política de privacidad de GeoBlock",
@@ -22,4 +24,3 @@
     "summary": "Información para familias sobre datos, anuncios y compras."
   }
 }
-

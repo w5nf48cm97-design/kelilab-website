@@ -17,7 +17,7 @@
       "description": "Lo que tienes, lo que falta y lo que toca comprar. Un lugar para organizar el día a día de tu hogar.",
       "playUrl": null,
       "icon": "assets/wereout/icon.png",
-      "privacyStatus": "draft",
+      "privacyStatus": "published",
       "features": [
         {
           "title": "Todo lo que tienes",
@@ -116,4 +116,3 @@
     }
   ]
 }
-
