@@ -8,7 +8,7 @@ Portada, fichas de las tres apps, imágenes de producto, búsqueda, filtros, gal
 
 La web es estática. No incorpora cuentas, formulario, publicidad, analítica ni fuentes externas. Las imágenes se sirven desde el propio sitio.
 
-Los enlaces a Google Play se activan al configurar las URL oficiales de las fichas. Kidsamelshine tiene política propia en /privacidad/kidsamelshine/ y el sitio en /privacidad/web/. Las políticas de We're Out! y GeoBlock siguen en preparación hasta verificar la implementación vigente de cada app; el centro muestra su estado real.
+Los enlaces a Google Play se activan al configurar las URL oficiales de las fichas. GeoBlock tiene política propia en /privacidad/geoblock/, Kidsamelshine en /privacidad/kidsamelshine/ y el sitio en /privacidad/web/. El centro muestra el estado de cada documento. La política de GeoBlock describe la candidata actual: compras y ranking mundial pendientes; debe actualizarse al habilitar esas funciones.
 
 La portada presenta a KeliLab como estudio de aplicaciones y juegos e incluye datos estructurados Organization y WebSite. Los perfiles sociales oficiales se añadirán cuando existan y se hayan confirmado; no se publican cuentas supuestas.
 

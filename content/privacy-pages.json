@@ -9,7 +9,9 @@
   "geoblock": {
     "title": "Política de privacidad de GeoBlock",
     "name": "GeoBlock",
-    "summary": "Información sobre los datos, permisos y servicios del juego."
+    "summary": "Partidas y perfiles locales, anuncios, métricas opcionales y derechos en GeoBlock.",
+    "status": "published",
+    "content": "geoblock-privacy.html"
   },
   "site": {
     "title": "Política de privacidad de kelilab.es",
